@@ -8,7 +8,8 @@
 
 - `rex/init.lua`: 프로젝트별 세션 열기 액션과 단축키 설정
 - `rex/auto-title.lua`: AI CLI 프롬프트 기준 탭 제목 및 작업 디렉토리 기준 세션 이름 자동 갱신 스크립트
-- `rex/install.sh`: `~/.config/rex/` 심볼릭 링크 연결, macOS LaunchAgent(`com.qodot.rex-auto-title`) 등록, `rex config reload` 실행
+- `rex/agy-usage.lua`: `agy usage --json`(Google Gemini)과 Z.ai Coding Plan API(GLM)를 60초마다 조회해 Rex 사이드바 전용 세션 라벨에 잔여 사용량 표시
+- `rex/install.sh`: `~/.config/rex/` 심볼릭 링크 연결, macOS LaunchAgent(`com.qodot.rex-auto-title`, `com.qodot.rex-agy-usage`) 등록, `rex config reload` 실행
 
 ### 다른 Mac에서 설치
 
@@ -26,9 +27,10 @@ git -C ~/workspace/qodot/dotfiles pull
 
 ### 단축키
 
-- `Ctrl+P`: 프로젝트 선택(`neoscan`, `indentm`) 후 실행할 명령어(`Shell`, `g`, `p` 또는 직접 입력)를 고르는 2단계 다이얼로그
+- `Ctrl+P`: 프로젝트 선택(`neoscan`, `indentm`, `backend`) 후 실행할 명령어(`Shell`, `g`, `p` 또는 직접 입력)를 고르는 2단계 다이얼로그
 - `Cmd+Option+N` → `g` / `p` / `n` / `Enter`: `neoscan` 세션에 새 탭 열고 명령 실행 또는 빈 셸 열기
 - `Cmd+Option+I` → `g` / `p` / `i` / `Enter`: `indentm` 세션에 새 탭 열고 명령 실행 또는 빈 셸 열기
+- `Cmd+Option+B` → `g` / `p` / `b` / `Enter`: `backend` 세션에 새 탭 열고 명령 실행 또는 빈 셸 열기
 - `Cmd+W` / `Cmd+Option+W`: 현재 팬 또는 탭을 닫기 전 확인 다이얼로그 표시
 
 ## Herdr
