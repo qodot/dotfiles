@@ -19,6 +19,14 @@ local PROJECTS = {
     dir = HOME .. "/workspace/indent/indentm",
     display_dir = "~/workspace/indent/indentm",
   },
+  {
+    key = "b",
+    name = "open_backend",
+    title = "Open Backend Tab",
+    label = "backend",
+    dir = HOME .. "/workspace/indent/backend",
+    display_dir = "~/workspace/indent/backend",
+  },
 }
 
 local function url_decode(s)
