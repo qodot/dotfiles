@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Open Neoscan",
+  "overlay": {
+    "kind": "dialog",
+    "width": 340,
+    "height": 132
+  }
+}

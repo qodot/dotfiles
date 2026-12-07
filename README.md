@@ -29,3 +29,32 @@ git -C ~/workspace/qodot/dotfiles pull
 - `Ctrl+P`: 프로젝트 선택(`neoscan`, `indentm`) 후 실행할 명령어(`Shell`, `g`, `p` 또는 직접 입력)를 고르는 2단계 다이얼로그
 - `Cmd+Option+N` → `g` / `p` / `n` / `Enter`: `neoscan` 세션에 새 탭 열고 명령 실행 또는 빈 셸 열기
 - `Cmd+Option+I` → `g` / `p` / `i` / `Enter`: `indentm` 세션에 새 탭 열고 명령 실행 또는 빈 셸 열기
+
+## Herdr
+
+`herdr/` 디렉토리에는 Herdr 커스텀 모드, 단축키 설정, Antigravity 자동 탭 제목 훅, 설치 스크립트가 들어 있습니다.
+
+### 구성 파일
+
+- `herdr/mods/open-neoscan/`: `neoscan` 스페이스로 이동하거나 새 스페이스를 열어 새 탭을 실행하는 키 릴레이 모드
+- `herdr/keys.json`: Herdr 전역 단축키 설정(`Cmd+Option+N` 포함)
+- `herdr/hooks/hooks.json`, `herdr/hooks/herdr-auto-title.sh`: 마지막 프롬프트로 현재 Herdr 탭 이름을 갱신하는 Antigravity `PreInvocation` 훅
+- `herdr/install.sh`: `~/.config/herdr-app/` 및 `~/.gemini/config/` 심볼릭 링크 연결과 `herdr-app check` 실행
+
+### 다른 Mac에서 설치
+
+```sh
+git clone https://github.com/qodot/dotfiles.git ~/workspace/qodot/dotfiles
+~/workspace/qodot/dotfiles/herdr/install.sh
+```
+
+이미 클론된 환경에서 최신 설정을 반영할 때:
+
+```sh
+git -C ~/workspace/qodot/dotfiles pull
+~/workspace/qodot/dotfiles/herdr/install.sh
+```
+
+### 단축키
+
+- `Cmd+Option+N` → `g` / `p` / `Enter`: `neoscan` 스페이스에 새 탭을 열고 `agy`, `pi` 또는 빈 셸 실행

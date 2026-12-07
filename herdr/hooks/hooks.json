@@ -1,0 +1,11 @@
+{
+  "herdr-auto-title": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "./hooks/herdr-auto-title.sh",
+        "timeout": 5
+      }
+    ]
+  }
+}
