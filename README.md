@@ -1,0 +1,31 @@
+# dotfiles
+
+## Rex
+
+`rex/` 디렉토리에는 Rex 단축키 설정, 탭 및 세션 자동 제목 스크립트, 설치 스크립트가 들어 있습니다.
+
+### 구성 파일
+
+- `rex/init.lua`: 프로젝트별 세션 열기 액션과 단축키 설정
+- `rex/auto-title.lua`: AI CLI 프롬프트 기준 탭 제목 및 작업 디렉토리 기준 세션 이름 자동 갱신 스크립트
+- `rex/install.sh`: `~/.config/rex/` 심볼릭 링크 연결, macOS LaunchAgent(`com.qodot.rex-auto-title`) 등록, `rex config reload` 실행
+
+### 다른 Mac에서 설치
+
+```sh
+git clone https://github.com/qodot/dotfiles.git ~/workspace/qodot/dotfiles
+~/workspace/qodot/dotfiles/rex/install.sh
+```
+
+이미 클론된 환경에서 최신 설정을 반영할 때:
+
+```sh
+git -C ~/workspace/qodot/dotfiles pull
+~/workspace/qodot/dotfiles/rex/install.sh
+```
+
+### 단축키
+
+- `Ctrl+P`: 프로젝트 선택(`neoscan`, `indentm`) 후 실행할 명령어(`Shell`, `g`, `p` 또는 직접 입력)를 고르는 2단계 다이얼로그
+- `Cmd+Option+N` → `g` / `p` / `n` / `Enter`: `neoscan` 세션에 새 탭 열고 명령 실행 또는 빈 셸 열기
+- `Cmd+Option+I` → `g` / `p` / `i` / `Enter`: `indentm` 세션에 새 탭 열고 명령 실행 또는 빈 셸 열기
