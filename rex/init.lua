@@ -259,3 +259,55 @@ rex.action{
 }
 
 rex.bind("ctrl+p", "pick_project")
+
+local function current_window_label(session_id)
+  if not session_id then
+    return nil
+  end
+  local view = rex.call("session.view", { session_id = session_id })
+  if not view or not view.windows then
+    return nil
+  end
+  for _, win in ipairs(view.windows) do
+    if win.window_id == view.active_window_id then
+      return win.label
+    end
+  end
+  return nil
+end
+
+rex.action{
+  name = "confirm_close",
+  title = "Close with Confirmation…",
+  description = "Ask for confirmation before closing the current pane or tab.",
+  args = {
+    action = "string?",
+  },
+  run = function(ctx, args)
+    local target_action = (args and args.action) or "client.close"
+    local label = current_window_label(ctx and ctx.session_id)
+    local title = label and ('Close "' .. label .. '"?') or "Close current tab?"
+
+    local choice, why = rex.ui.pick{
+      title = title,
+      placeholder = "Press Enter to close, Esc to cancel",
+      items = {
+        { id = "close", title = "Close", subtitle = "Close now", icon = "terminal" },
+        { id = "cancel", title = "Cancel", subtitle = "Keep open", icon = "clock" },
+      },
+    }
+    if choice ~= "close" then
+      if choice == nil and why ~= "cancelled" then
+        rex.log("warn", "confirm_close: " .. tostring(why))
+      end
+      return nil
+    end
+
+    if ctx and ctx.client_id then
+      rex.client.queue(target_action)
+    end
+  end,
+}
+
+rex.bind("cmd+w", "confirm_close", { action = "client.close" })
+rex.bind("alt+cmd+w", "confirm_close", { action = "client.tab.close" })

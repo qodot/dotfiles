@@ -29,6 +29,7 @@ git -C ~/workspace/qodot/dotfiles pull
 - `Ctrl+P`: 프로젝트 선택(`neoscan`, `indentm`) 후 실행할 명령어(`Shell`, `g`, `p` 또는 직접 입력)를 고르는 2단계 다이얼로그
 - `Cmd+Option+N` → `g` / `p` / `n` / `Enter`: `neoscan` 세션에 새 탭 열고 명령 실행 또는 빈 셸 열기
 - `Cmd+Option+I` → `g` / `p` / `i` / `Enter`: `indentm` 세션에 새 탭 열고 명령 실행 또는 빈 셸 열기
+- `Cmd+W` / `Cmd+Option+W`: 현재 팬 또는 탭을 닫기 전 확인 다이얼로그 표시
 
 ## Herdr
 
