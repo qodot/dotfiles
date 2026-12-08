@@ -44,9 +44,11 @@ git -C ~/workspace/qodot/dotfiles pull
 - `herdr/mods/open-neoscan/`, `open-indentm/`, `open-backend/`: 프로젝트별 스페이스로 이동하거나 새 스페이스를 열어 새 탭을 실행하는 키 릴레이 모드
 - `herdr/mods/project-picker/`: `Ctrl+P`로 프로젝트와 실행 명령어(`Shell`, `g`, `p` 또는 직접 입력)를 고르는 2단계 다이얼로그 모드
 - `herdr/mods/confirm-close-tab/`, `confirm-close-pane/`: 탭 및 패인 닫기 전 확인 다이얼로그 모드
+- `herdr/mods/usage-monitor/`: `agy`와 `zcode` 5시간 및 주간 잔여량을 사이드바 하단에 프로그레스 바로 표시하는 위젯 모드(60초 주기 갱신, 클릭 시 즉시 새로고침)
+- `herdr/layouts/qodot.json`: 기본 `main` 레이아웃 사이드바 하단에 `usage-monitor`를 추가한 개인 레이아웃
 - `herdr/keys.json`: Herdr 전역 단축키 설정
 - `herdr/hooks/hooks.json`, `herdr/hooks/herdr-auto-title.sh`: 마지막 프롬프트(최대 40자)로 현재 Herdr 탭 이름을 갱신하는 Antigravity `PreInvocation` 훅
-- `herdr/install.sh`: `~/.config/herdr-app/` 및 `~/.gemini/config/` 심볼릭 링크 연결과 `herdr-app check` 실행
+- `herdr/install.sh`: `~/.config/herdr-app/`(모드, 레이아웃, 키 설정) 및 `~/.gemini/config/` 심볼릭 링크 연결, `herdr-app check` 실행, `qodot` 레이아웃 전환
 
 ### 다른 Mac에서 설치
 
