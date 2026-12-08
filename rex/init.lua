@@ -27,6 +27,22 @@ local PROJECTS = {
     dir = HOME .. "/workspace/indent/backend",
     display_dir = "~/workspace/indent/backend",
   },
+  {
+    key = "0",
+    name = "open_0ggl",
+    title = "Open 0ggl Tab",
+    label = "0ggl",
+    dir = HOME .. "/workspaces/qodot/0ggl",
+    display_dir = "~/workspaces/qodot/0ggl",
+  },
+  {
+    key = "k",
+    name = "open_kikuing",
+    title = "Open Kikuing Tab",
+    label = "kikuing",
+    dir = HOME .. "/workspaces/qodot/kikuing",
+    display_dir = "~/workspaces/qodot/kikuing",
+  },
 }
 
 local function url_decode(s)
