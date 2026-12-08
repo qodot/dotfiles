@@ -41,9 +41,11 @@ git -C ~/workspace/qodot/dotfiles pull
 
 ### 구성 파일
 
-- `herdr/mods/open-neoscan/`: `neoscan` 스페이스로 이동하거나 새 스페이스를 열어 새 탭을 실행하는 키 릴레이 모드
-- `herdr/keys.json`: Herdr 전역 단축키 설정(`Cmd+Option+N` 포함)
-- `herdr/hooks/hooks.json`, `herdr/hooks/herdr-auto-title.sh`: 마지막 프롬프트로 현재 Herdr 탭 이름을 갱신하는 Antigravity `PreInvocation` 훅
+- `herdr/mods/open-neoscan/`, `open-indentm/`, `open-backend/`: 프로젝트별 스페이스로 이동하거나 새 스페이스를 열어 새 탭을 실행하는 키 릴레이 모드
+- `herdr/mods/project-picker/`: `Ctrl+P`로 프로젝트와 실행 명령어(`Shell`, `g`, `p` 또는 직접 입력)를 고르는 2단계 다이얼로그 모드
+- `herdr/mods/confirm-close-tab/`, `confirm-close-pane/`: 탭 및 패인 닫기 전 확인 다이얼로그 모드
+- `herdr/keys.json`: Herdr 전역 단축키 설정
+- `herdr/hooks/hooks.json`, `herdr/hooks/herdr-auto-title.sh`: 마지막 프롬프트(최대 40자)로 현재 Herdr 탭 이름을 갱신하는 Antigravity `PreInvocation` 훅
 - `herdr/install.sh`: `~/.config/herdr-app/` 및 `~/.gemini/config/` 심볼릭 링크 연결과 `herdr-app check` 실행
 
 ### 다른 Mac에서 설치
@@ -62,4 +64,9 @@ git -C ~/workspace/qodot/dotfiles pull
 
 ### 단축키
 
-- `Cmd+Option+N` → `g` / `p` / `Enter`: `neoscan` 스페이스에 새 탭을 열고 `agy`, `pi` 또는 빈 셸 실행
+- `Ctrl+P`: 프로젝트 선택(`neoscan`, `indentm`, `backend`) 후 실행할 명령어(`Shell`, `g`, `p` 또는 직접 입력)를 고르는 2단계 다이얼로그
+- `Cmd+Option+N` → `g` / `p` / `n` / `Enter`: `neoscan` 스페이스에 새 탭을 열고 `agy`, `pi` 또는 빈 셸 실행
+- `Cmd+Option+I` → `g` / `p` / `i` / `Enter`: `indentm` 스페이스에 새 탭을 열고 `agy`, `pi` 또는 빈 셸 실행
+- `Cmd+Option+B` → `g` / `p` / `b` / `Enter`: `backend` 스페이스에 새 탭을 열고 `agy`, `pi` 또는 빈 셸 실행
+- `Cmd+W`, `Cmd+Option+W`: 현재 탭 닫기 확인 다이얼로그
+- `Cmd+Shift+W`: 현재 패인 닫기 확인 다이얼로그

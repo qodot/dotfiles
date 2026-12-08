@@ -1,0 +1,11 @@
+{
+  "place": "none",
+  "title": "Open Project",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 64,
+    "width": 480,
+    "height": 300
+  }
+}

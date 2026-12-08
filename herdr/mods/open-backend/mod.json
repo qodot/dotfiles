@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Open Backend",
+  "overlay": {
+    "kind": "dialog",
+    "width": 340,
+    "height": 132
+  }
+}

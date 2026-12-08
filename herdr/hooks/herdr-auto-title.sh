@@ -14,7 +14,7 @@ title=$(printf '%s' "$input" | jq -r '
   | gsub("  +"; " ")
   | sub("^ "; "")
   | sub(" $"; "")
-  | if length > 32 then .[0:32] + "…" else . end
+  | if length > 40 then .[0:40] + "…" else . end
 ' 2>/dev/null)
 
 [ -n "$title" ] || exit 0

@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Close Pane",
+  "overlay": {
+    "kind": "dialog",
+    "width": 360,
+    "height": 132
+  }
+}
