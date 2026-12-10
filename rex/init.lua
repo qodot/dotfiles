@@ -8,24 +8,24 @@ local PROJECTS = {
     name = "open_neoscan",
     title = "Open Neoscan Tab",
     label = "neoscan",
-    dir = HOME .. "/workspace/indent/neoscan",
-    display_dir = "~/workspace/indent/neoscan",
+    dir = HOME .. "/workspaces/indent/neoscan",
+    display_dir = "~/workspaces/indent/neoscan",
   },
   {
     key = "i",
     name = "open_indentm",
     title = "Open Indentm Tab",
     label = "indentm",
-    dir = HOME .. "/workspace/indent/indentm",
-    display_dir = "~/workspace/indent/indentm",
+    dir = HOME .. "/workspaces/indent/indentm",
+    display_dir = "~/workspaces/indent/indentm",
   },
   {
     key = "b",
     name = "open_backend",
     title = "Open Backend Tab",
     label = "backend",
-    dir = HOME .. "/workspace/indent/backend",
-    display_dir = "~/workspace/indent/backend",
+    dir = HOME .. "/workspaces/indent/backend",
+    display_dir = "~/workspaces/indent/backend",
   },
   {
     key = "0",
@@ -177,12 +177,23 @@ local function open_project_tab(ctx, project, cmd)
     end
   end
 
-  if ctx and ctx.client_id then
-    local select_args = { session_id = target_session_id }
-    if window_id then
-      select_args.window_id = window_id
-    end
-    rex.client.queue("session.select", select_args)
+  if target_session_id and window_id then
+    rex.call("session.attach", { session_id = target_session_id })
+    rex.call("session.focus_window", {
+      session_id = target_session_id,
+      window_id = window_id,
+    })
+  end
+
+  local select_args = { session_id = target_session_id }
+  if window_id then
+    select_args.window_id = window_id
+  end
+
+  -- Ask the client to switch to the target session and newly opened window.
+  local ok_q, err_q = pcall(rex.client.queue, "session.select", select_args)
+  if not ok_q then
+    rex.log("warn", "open_project_tab: client.queue(session.select) failed: " .. tostring(err_q))
   end
 
   return {

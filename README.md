@@ -16,15 +16,15 @@
 ### 다른 Mac에서 설치
 
 ```sh
-git clone https://github.com/qodot/dotfiles.git ~/workspace/qodot/dotfiles
-~/workspace/qodot/dotfiles/rex/install.sh
+git clone https://github.com/qodot/dotfiles.git ~/workspaces/qodot/dotfiles
+~/workspaces/qodot/dotfiles/rex/install.sh
 ```
 
 이미 클론된 환경에서 최신 설정을 반영할 때:
 
 ```sh
-git -C ~/workspace/qodot/dotfiles pull
-~/workspace/qodot/dotfiles/rex/install.sh
+git -C ~/workspaces/qodot/dotfiles pull
+~/workspaces/qodot/dotfiles/rex/install.sh
 ```
 
 ### 단축키
@@ -53,15 +53,15 @@ git -C ~/workspace/qodot/dotfiles pull
 ### 다른 Mac에서 설치
 
 ```sh
-git clone https://github.com/qodot/dotfiles.git ~/workspace/qodot/dotfiles
-~/workspace/qodot/dotfiles/herdr/install.sh
+git clone https://github.com/qodot/dotfiles.git ~/workspaces/qodot/dotfiles
+~/workspaces/qodot/dotfiles/herdr/install.sh
 ```
 
 이미 클론된 환경에서 최신 설정을 반영할 때:
 
 ```sh
-git -C ~/workspace/qodot/dotfiles pull
-~/workspace/qodot/dotfiles/herdr/install.sh
+git -C ~/workspaces/qodot/dotfiles pull
+~/workspaces/qodot/dotfiles/herdr/install.sh
 ```
 
 ### 단축키
